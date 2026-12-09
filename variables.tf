@@ -18,6 +18,10 @@ Optional:
         - cloudwatch_log_destination (optional, block):
             - log_group (required)
         - is_logging_enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc_options (block):
         - security_group_ids (optional)
         - subnet_ids (required)
@@ -44,6 +48,11 @@ EOT
       })))
       is_logging_enabled = optional(bool)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     vpc_options = optional(list(object({
       security_group_ids      = optional(set(string))
       subnet_ids              = set(string)

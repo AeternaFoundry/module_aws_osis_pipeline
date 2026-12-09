@@ -36,6 +36,15 @@ resource "aws_osis_pipeline" "osis_pipelines" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "vpc_options" {
     for_each = each.value.vpc_options != null ? each.value.vpc_options : []
     content {
